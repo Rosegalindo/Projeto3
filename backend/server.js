@@ -2087,6 +2087,32 @@ app.get("/pagamento-pendente", (req, res) => {
 });
 
 
+ // ======================================================
+ // RETORNO DE PAGAMENTO RECUSADO
+ // ======================================================
+
+app.get("/pagamento-falhou", (req, res) => {
+    console.log("❌ Retorno de pagamento recusado.");
+
+    return res.status(200).send(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Pagamento não aprovado - Solver Store</title>
+        </head>
+        <body style="font-family: Arial, sans-serif; text-align: center; padding: 40px 20px;">
+            <h1>Pagamento não aprovado</h1>
+            <p>Não foi possível confirmar seu pagamento.</p>
+            <p>Você pode voltar à loja e tentar novamente.</p>
+            <a href="https://solverstore.com.br/">Voltar à loja</a>
+        </body>
+        </html>
+    `);
+});
+
+
 // ======================================================
 // INICIAR SERVIDOR
 // ======================================================
