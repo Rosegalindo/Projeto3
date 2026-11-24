@@ -1820,10 +1820,27 @@ app.get(
         // LOCALIZA O PEDIDO
         // --------------------------------------------------
 
-            const numeroPedido = numero;
+            
+            let numeroPedido = numero;
 
-            const pedido =
-                pedidos.get(numeroPedido);
+            if (!numeroPedido && paymentId) {
+                try {
+                    const pagamentoRetorno = await payment.get({
+                        id: paymentId
+                    });
+
+                    numeroPedido = pagamentoRetorno.external_reference;
+                } catch (erro) {
+                    console.error(
+                        "Erro ao consultar pagamento:",
+                        erro.message
+                    );
+                }
+            }
+
+            const pedido = numeroPedido
+                ? pedidos.get(String(numeroPedido))
+                : null;
 
             if (!pedido) {
 
