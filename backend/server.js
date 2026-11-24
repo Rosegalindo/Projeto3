@@ -1988,20 +1988,14 @@ app.get(
 
                                     }
 
+                                    
                                     if (
-                                        dados.status ===
-                                        "PAGAMENTO_REJEITADO"
+                                        dados.status === "PAGAMENTO_REJEITADO"
                                     ) {
-
-                                        return res.redirect(
-                                        "https://solverstore.com.br/pages/confirmacao.html?pedido=" +
-                                        encodeURIComponent(
-                                            String(pedido.numero)
-                                        )
-                                    );
-
+                                        window.location.href = "/pagamento-falhou";
                                         return;
                                     }
+
 
                                     tentativas++;
 
