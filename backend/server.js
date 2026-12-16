@@ -1346,9 +1346,7 @@ app.post(
         // RESPONDER IMEDIATAMENTE
         // ==================================================
 
-        res.sendStatus(200);
-
-
+       
         try {
 
             // ==================================================
@@ -1419,7 +1417,7 @@ app.post(
                 );
 
 
-                return;
+                return res.sendStatus(200);
 
             }
 
@@ -1435,7 +1433,7 @@ app.post(
                 );
 
 
-                return;
+                return res.sendStatus(200);
 
             }
 
@@ -1512,7 +1510,7 @@ app.post(
                 );
 
 
-                return;
+                return res.sendStatus(200);
 
             }
 
@@ -1534,7 +1532,7 @@ app.post(
                 );
 
 
-                return;
+                return res.sendStatus(500);
 
             }
 
@@ -1583,7 +1581,7 @@ app.post(
                         valorRecebido
                     );
 
-                    return;
+                    return res.sendStatus(200);
                 }
 
                 pedido.status = "PAGO";
@@ -1774,6 +1772,7 @@ app.post(
 
             }
 
+            return res.sendStatus(200);
 
         } catch (erro) {
 
@@ -1786,6 +1785,10 @@ app.post(
             console.error(
                 erro
             );
+
+            if (!res.headersSent) {
+            return res.sendStatus(500);
+         }
 
         }
 
