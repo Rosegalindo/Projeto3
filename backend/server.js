@@ -1548,9 +1548,45 @@ app.post(
                 "approved"
             ) {
 
-                pedido.status =
-                    "PAGO";
+            // ---------------------------------------------
+                // VALIDAR VALOR DO PAGAMENTO
+                // ---------------------------------------------
 
+                const valorEsperado =
+                    Number(pedido.valores?.total);
+
+                const valorRecebido =
+                    Number(pagamento.transaction_amount);
+
+                if (
+                    !Number.isFinite(valorEsperado) ||
+                    !Number.isFinite(valorRecebido) ||
+                    valorEsperado <= 0 ||
+                    Math.abs(valorEsperado - valorRecebido) > 0.01
+                ) {
+                    console.error(
+                        "⚠️ DIVERGÊNCIA NO VALOR DO PAGAMENTO"
+                    );
+
+                    console.error(
+                        "Pedido:",
+                        numeroPedido
+                    );
+
+                    console.error(
+                        "Valor esperado:",
+                        valorEsperado
+                    );
+
+                    console.error(
+                        "Valor recebido:",
+                        valorRecebido
+                    );
+
+                    return;
+                }
+
+                pedido.status = "PAGO";
 
                 pedido.pagamentoId =
                     pagamento.id;
